@@ -1,0 +1,43 @@
+<script>
+// Ejercicio 6: primeros 10 números de Fibonacci y cuántos son primos
+
+let f1 = 1;          // primer número de la serie
+let f2 = 1;          // segundo número de la serie
+let serie = "";      // aquí guardamos la serie
+let contPrimos = 0;  // cuántos primos hay
+let cuenta = 1;      // cuántos números llevamos
+
+while (cuenta <= 10) {
+    let actual = f1;
+    serie = serie + actual + " ";
+
+    // revisamos si "actual" es primo
+    let esPrimo = true;
+    if (actual < 2) {
+        esPrimo = false;
+    }
+
+    // si algún número de 2 hasta actual - 1 lo divide, no es primo
+    let d = 2;
+    while (d < actual) {
+        if (actual % d === 0) {
+            esPrimo = false;
+        }
+        d = d + 1;
+    }
+
+    if (esPrimo === true) {
+        contPrimos = contPrimos + 1;
+    }
+
+    // calculamos el siguiente número de Fibonacci
+    let siguiente = f1 + f2;
+    f1 = f2;
+    f2 = siguiente;
+
+    cuenta = cuenta + 1;
+}
+
+console.log("Serie Fibonacci: " + serie);
+console.log("Cantidad de números primos: " + contPrimos);
+    </script>

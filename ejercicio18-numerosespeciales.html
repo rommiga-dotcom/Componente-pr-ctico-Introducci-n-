@@ -1,0 +1,53 @@
+<script>
+// Ejercicio 7: análisis de números especiales
+
+let cantidad = parseInt(prompt("¿Cuántos números vas a ingresar?"));
+
+let posParSuma = 0;   // suma de positivos pares
+let negSuma = 0;      // suma de negativos múltiplos de 3
+let imparCont = 0;    // cuántos impares múltiplos de 5 hay
+let especiales = "";  // números con más de una condición
+let i = 1;            // contador de números ingresados
+
+while (i <= cantidad) {
+    let num;
+
+    // pedimos el número y repetimos si es 0
+    do {
+        num = parseInt(prompt("Ingresa el número " + i + " (distinto de 0):"));
+    } while (num === 0);
+
+    let condiciones = 0;  // cuántas condiciones cumple este número
+
+    // positivo y par
+    if (num > 0 && num % 2 === 0) {
+        posParSuma = posParSuma + num;
+        condiciones = condiciones + 1;
+    }
+
+    // negativo y múltiplo de 3
+    if (num < 0 && num % 3 === 0) {
+        negSuma = negSuma + num;
+        condiciones = condiciones + 1;
+    }
+
+    // impar y múltiplo de 5
+    if (num % 2 !== 0 && num % 5 === 0) {
+        imparCont = imparCont + 1;
+        condiciones = condiciones + 1;
+    }
+
+    // si cumple más de una condición, es especial
+    if (condiciones > 1) {
+        especiales = especiales + num + " ";
+    }
+
+    i = i + 1;
+}
+
+console.log("Positivos Pares: " + posParSuma);
+console.log("Negativos x3: " + negSuma);
+console.log("Impares x5: " + imparCont);
+console.log("Especiales: " + especiales);
+
+</script>

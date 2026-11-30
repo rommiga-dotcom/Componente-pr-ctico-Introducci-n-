@@ -1,0 +1,32 @@
+<script>
+// Ejercicio 5: potencia A^B (B puede ser 0 o negativo)
+
+let a = parseFloat(prompt("Ingresa la base A:"));
+let b = parseInt(prompt("Ingresa el exponente B (entero):"));
+
+let potencia = 1;  // aquí guardamos el resultado
+
+// cuántas veces vamos a multiplicar
+let veces = b;
+if (b < 0) {
+    veces = b * -1;  // si B es negativo, usamos su valor positivo
+}
+
+if (a === 0 && b < 0) {
+    console.log("Error: 0 elevado a un negativo no existe");
+} else {
+    let i = 1;  // contador
+    // multiplicamos A por sí mismo "veces" veces
+    while (i <= veces) {
+        potencia = potencia * a;
+        i = i + 1;
+    }
+
+    // si B es negativo, dividimos 1 entre la potencia
+    if (b < 0) {
+        potencia = 1 / potencia;
+    }
+
+    console.log(a + " elevado a " + b + " = " + potencia);
+}
+    </script>

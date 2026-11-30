@@ -1,0 +1,25 @@
+<script>
+// Ejercicio 4: factorial de N
+
+let n = parseInt(prompt("Ingresa un numero N:"));
+
+let factorial = 1;  // aquí guardamos el resultado
+let texto = "1";    // para mostrar la multiplicación
+let i = 2;          // el contador empieza en 2
+
+if (n < 0) 
+{
+    console.log("No existe factorial de un número negativo");
+} else 
+{
+    // multiplicamos desde 2 hasta N
+    while (i <= n) 
+    {
+        factorial = factorial * i;
+        texto = texto + "*" + i;
+        i = i + 1;
+    }
+
+    console.log("Factorial de " + n + " => " + texto + " = " + factorial);
+}
+</script>
